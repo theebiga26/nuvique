@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Official Duotone Color Combination: Deep Navy (#082052) & Warm Cream (#F8F0E5) */
+  --color-navy: #082052;
+  --color-cream: #F8F0E5;
+}
+
+@layer base {
+  body {
+    background-color: #F8F0E5;
+    color: #082052;
+    overflow-x: hidden;
+  }
+}
+
+/* ==========================================================================
+   NEO-BRUTALIST ARCHITECTURAL DATA PLATFORM SYSTEM (NO CUT CORNERS, NO CURVES)
+   Replaces cut-corner clipping with precision structural borders and solid offset shadows
+   ========================================================================== */
+
+.chamfer-card-xs {
+  border-radius: 0px !important;
+  clip-path: none !important;
+  box-shadow: 2px 2px 0px #082052 !important;
+}
+
+.chamfer-card-sm {
+  border-radius: 0px !important;
+  clip-path: none !important;
+  box-shadow: 4px 4px 0px #082052 !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.chamfer-card {
+  border-radius: 0px !important;
+  clip-path: none !important;
+  box-shadow: 6px 6px 0px #082052 !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.chamfer-card-lg {
+  border-radius: 0px !important;
+  clip-path: none !important;
+  box-shadow: 8px 8px 0px #082052 !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.chamfer-card-xl {
+  border-radius: 0px !important;
+  clip-path: none !important;
+  box-shadow: 10px 10px 0px #082052 !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.chamfer-diagonal,
+.chamfer-diagonal-lg,
+.octa-card-sm,
+.octa-card,
+.octa-card-lg {
+  border-radius: 0px !important;
+  clip-path: none !important;
+  box-shadow: 6px 6px 0px #082052 !important;
+}
+
+/* Ensure images framed by these classes inherit zero border-radius and crisp bounding */
+img.chamfer-card-xs,
+img.chamfer-card-sm,
+img.chamfer-card,
+img.chamfer-card-lg,
+img.chamfer-card-xl,
+img.chamfer-diagonal,
+img.chamfer-diagonal-lg {
+  border-radius: 0px !important;
+  clip-path: none !important;
+  box-shadow: none !important;
+}
+
+/* Interactive card hover states */
+.chamfer-card:hover:not(img),
+.chamfer-card-sm:hover:not(img) {
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 8px 8px 0px #082052 !important;
+}
+
+.chamfer-card-lg:hover:not(img) {
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 12px 12px 0px #082052 !important;
+}
+
+/* Hard Brutalist Architectural Offset Shadows in Cream (for dark backgrounds) */
+.shadow-hard-cream-sm {
+  box-shadow: 3px 3px 0px #F8F0E5 !important;
+}
+
+.shadow-hard-cream {
+  box-shadow: 5px 5px 0px #F8F0E5 !important;
+}
+
+.shadow-hard-cream-lg {
+  box-shadow: 7px 7px 0px #F8F0E5 !important;
+}
+
+/* Duotone Interactive Utilities */
+.card-duotone-hover {
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-duotone-hover:hover {
+  transform: translateY(-3px);
+  border-color: #082052;
+  box-shadow: 6px 6px 0px #082052;
+}
+
+/* Floating animated graphics */
+@keyframes graphicFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+.animate-graphic-float {
+  animation: graphicFloat 6s ease-in-out infinite;
+}
+
+@keyframes pulseHalo {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.75; transform: scale(1.04); }
+}
+
+.animate-pulse-halo {
+  animation: pulseHalo 4s ease-in-out infinite;
+}
