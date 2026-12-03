@@ -12,6 +12,7 @@ import { FaqSection } from './components/sections/FaqSection';
 import { CtaBannerSection } from './components/sections/CtaBannerSection';
 import { CtaContactSection } from './components/sections/CtaContactSection';
 import { Footer } from './components/layout/Footer';
+import { ProductPage } from './components/product/ProductPage';
 
 export const App: React.FC = () => {
   const [currentView, setCurrentView] = useState<'home' | 'product'>(() => {
@@ -51,6 +52,13 @@ export const App: React.FC = () => {
     setCurrentView(view);
     const targetPath = view === 'product' ? '/product' : '/';
     window.history.pushState(null, '', targetPath);
+  };
+
+  const handleNavigateToContact = () => {
+    handleNavigate('home');
+    setTimeout(() => {
+      document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
   };
 
   return (
@@ -95,8 +103,7 @@ export const App: React.FC = () => {
           <CtaContactSection />
         </main>
       ) : (
-        /* Product View: Clean Canvas with ONLY Header and Footer (No Middle Contents) */
-        <main className="flex-1 min-h-[70vh] pt-28 sm:pt-32" />
+        <ProductPage onNavigateToContact={handleNavigateToContact} />
       )}
 
       {/* Comprehensive Footer */}
